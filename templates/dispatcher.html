@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Dispatcher panel</h1>
+
+  <div class="toolbar">
+    <a class="btn" href="/requests/new">Create request</a>
+    <form method="get" action="/dispatcher" class="toolbar__right">
+      <label class="label" style="margin: 0">
+        Status
+        <select class="input" name="status">
+          <option value="">All</option>
+          {% for s in all_statuses %}
+            <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="btn" type="submit">Filter</button>
+    </form>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Assigned to</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in requests %}
+        <tr>
+          <td>#{{ r.id }}</td>
+          <td>{{ r.client_name }}</td>
+          <td>{{ r.phone }}</td>
+          <td>{{ r.address }}</td>
+          <td><span class="badge">{{ r.status.value }}</span></td>
+          <td>
+            {% if r.assigned_to %}
+              {{ r.assigned_to.username }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>
+            {% if r.status.value == 'new' %}
+              <form method="post" action="/dispatcher/requests/{{ r.id }}/assign" class="inline">
+                <select name="master_id" class="input" required>
+                  {% for m in masters %}
+                    <option value="{{ m.id }}">{{ m.username }}</option>
+                  {% endfor %}
+                </select>
+                <button class="btn" type="submit">Assign</button>
+              </form>
+              <form method="post" action="/dispatcher/requests/{{ r.id }}/cancel" class="inline">
+                <button class="btn btn--secondary" type="submit">Cancel</button>
+              </form>
+            {% elif r.status.value in ['assigned', 'in_progress'] %}
+              <form method="post" action="/dispatcher/requests/{{ r.id }}/cancel" class="inline">
+                <button class="btn btn--secondary" type="submit">Cancel</button>
+              </form>
+            {% else %}
+              —
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if requests|length == 0 %}
+    <div class="notice">No requests.</div>
+  {% endif %}
+{% endblock %}
+

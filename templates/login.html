@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Login</h1>
+  <p>Choose a seeded user (simplified auth for the assignment).</p>
+
+  <form method="post" action="/auth/login" class="card">
+    <label class="label">
+      User
+      <select name="user_id" class="input" required>
+        {% for u in users %}
+          <option value="{{ u.id }}">{{ u.username }} — {{ u.role.value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <button class="btn" type="submit">Login</button>
+  </form>
+
+  <div class="notice" style="margin-top: 12px">
+    For curl/scripts you can also POST <code>username</code> to <code>/auth/login-username</code>.
+  </div>
+
+  {% if users|length == 0 %}
+    <div class="notice notice--warn">
+      No users found in DB. Seeds will be added in the next steps.
+    </div>
+  {% endif %}
+{% endblock %}
+

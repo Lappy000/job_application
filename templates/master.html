@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Master panel</h1>
+
+  <div class="toolbar">
+    <a class="btn" href="/requests/new">Create request</a>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in requests %}
+        <tr>
+          <td>#{{ r.id }}</td>
+          <td>{{ r.client_name }}</td>
+          <td>{{ r.address }}</td>
+          <td><span class="badge">{{ r.status.value }}</span></td>
+          <td>
+            {% if r.status.value == 'assigned' %}
+              <form method="post" action="/master/requests/{{ r.id }}/take" class="inline">
+                <button class="btn" type="submit">Take in work</button>
+              </form>
+            {% elif r.status.value == 'in_progress' %}
+              <form method="post" action="/master/requests/{{ r.id }}/done" class="inline">
+                <button class="btn" type="submit">Finish</button>
+              </form>
+            {% else %}
+              —
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if requests|length == 0 %}
+    <div class="notice">No assigned requests for you.</div>
+  {% endif %}
+{% endblock %}
+

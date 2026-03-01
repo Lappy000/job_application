@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Create request</h1>
+
+  {% if created_id %}
+    <div class="notice" style="margin-bottom: 12px">
+      Created request: <strong>#{{ created_id }}</strong>
+    </div>
+  {% endif %}
+
+  <form method="post" action="/requests" class="card">
+    <label class="label">
+      Client name
+      <input class="input" type="text" name="client_name" required />
+    </label>
+
+    <label class="label">
+      Phone
+      <input class="input" type="text" name="phone" required />
+    </label>
+
+    <label class="label">
+      Address
+      <input class="input" type="text" name="address" required />
+    </label>
+
+    <label class="label">
+      Problem description
+      <textarea class="input" name="problem_text" rows="5" required></textarea>
+    </label>
+
+    <button class="btn" type="submit">Create</button>
+  </form>
+
+  <div class="notice" style="margin-top: 12px">
+    Dispatcher and masters can login at <a href="/auth/login">/auth/login</a>.
+  </div>
+{% endblock %}
+

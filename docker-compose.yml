@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=dev
+      - SESSION_SECRET=dev-secret-change-me
+      - DATABASE_URL=sqlite+pysqlite:///./data/app.db
+    volumes:
+      - ./data:/app/data
+
